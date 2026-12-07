@@ -1,0 +1,201 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { projects } from '../data/projects';
+---
+
+<Layout title="Projects — zcx.app" description="Projects by zcx.app">
+  <div class="page">
+    <header class="header">
+      <div class="meta-bar">
+        <span class="brand">zcx.app</span>
+        <span class="count">{String(projects.length).padStart(2, '0')}</span>
+      </div>
+      <h1 class="title">Projects</h1>
+    </header>
+
+    <main class="grid" aria-label="Project list">
+      {
+        projects.map((project, index) => (
+          <a
+            href={project.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="card"
+          >
+            <div class="card-top">
+              <h2 class="card-title">{project.name}</h2>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </div>
+
+            <p class="card-desc">{project.description}</p>
+
+            <div class="card-footer">
+              <span class="card-index">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <div class="card-meta">
+                {project.tag && <span class="tag">{project.tag}</span>}
+                {project.year && <span class="year">{project.year}</span>}
+              </div>
+            </div>
+          </a>
+        ))
+      }
+    </main>
+  </div>
+</Layout>
+
+<style>
+  .page {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1.5rem, 3.5vw, 3rem) clamp(1.25rem, 4vw, 3.5rem)
+      clamp(2rem, 4vw, 3.5rem);
+    background: radial-gradient(
+      ellipse 70% 35% at 50% -10%,
+      rgba(255, 255, 255, 0.055),
+      transparent 70%
+    );
+  }
+
+  .header {
+    padding-bottom: clamp(1.75rem, 3.5vw, 3rem);
+    border-bottom: 1px solid var(--border);
+    margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .meta-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: clamp(1rem, 2vw, 1.5rem);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.8125rem;
+    letter-spacing: 0.04em;
+    color: var(--text-subtle);
+  }
+
+  .brand {
+    color: var(--text-muted);
+  }
+
+  .title {
+    font-size: clamp(3.5rem, 10vw, 7.5rem);
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    line-height: 0.95;
+    background: linear-gradient(180deg, #ffffff 30%, #9b9ba6 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    user-select: none;
+  }
+
+  .grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+    grid-auto-rows: minmax(210px, 1fr);
+    gap: 1rem;
+  }
+
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    border-radius: 14px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease,
+      transform 180ms ease;
+  }
+
+  .card:hover,
+  .card:focus-visible {
+    background-color: var(--surface-hover);
+    border-color: var(--border-hover);
+    transform: translateY(-2px);
+    outline: none;
+  }
+
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .card-title {
+    font-size: 1.1875rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+
+  .arrow {
+    font-size: 1.125rem;
+    line-height: 1;
+    color: var(--text-subtle);
+    transition:
+      color 180ms ease,
+      transform 180ms ease;
+  }
+
+  .card:hover .arrow,
+  .card:focus-visible .arrow {
+    color: var(--text);
+    transform: translate(2px, -2px);
+  }
+
+  .card-desc {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+  }
+
+  .card-footer {
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.75rem;
+    color: var(--text-subtle);
+  }
+
+  .card-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+  }
+
+  .tag {
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-muted);
+  }
+
+  .year {
+    color: var(--text-subtle);
+  }
+
+  @media (max-width: 640px) {
+    .grid {
+      grid-auto-rows: auto;
+      gap: 0.875rem;
+    }
+
+    .card {
+      padding: 1.25rem;
+    }
+  }
+</style>

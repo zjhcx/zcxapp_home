@@ -1,0 +1,27 @@
+export interface Project {
+  name: string;
+  description: string;
+  url: string;
+  tag?: string;
+  year?: string;
+}
+
+/**
+ * 在这里维护你的项目列表，保存后重新构建即可更新页面。
+ */
+export const projects: Project[] = [
+  {
+    name: 'Blog',
+    description: '基于Fuwari二次开发的博客框架',
+    url: 'https://zjh.li',
+    tag: 'Web App',
+    year: '2026',
+  },
+  {
+    name: 'Extraspace',
+    description: 'Wayland环境下的平板副屏工具',
+    url: 'https://extraspace.zcx.app',
+    tag: 'Tool',
+    year: '2026',
+  }
+];
