@@ -23,5 +23,12 @@ export const projects: Project[] = [
     url: 'https://extraspace.zcx.app',
     tag: 'Tool',
     year: '2026',
-  }
+  },
+  {
+    name: 'GitHub Cards',
+    description: '将 GitHub 用户、组织、仓库、Release、Commit、PR 和 Issue 链接转换为简洁卡片',
+    url: 'https://ghcard.zcx.app',
+    tag: 'Web App',
+    year: '2026',
+  },
 ];
