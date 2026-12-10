@@ -31,4 +31,11 @@ export const projects: Project[] = [
     tag: 'Web App',
     year: '2026',
   },
+  {
+    name: 'XR Animator',
+    description: '基于浏览器的摄像头实时动作捕捉工具，识别身体姿态并映射到 3D 虚拟角色（美化网页版）',
+    url: 'https://xra.zcx.app',
+    tag: 'Web App',
+    year: '2026',
+  },
 ];
