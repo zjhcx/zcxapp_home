@@ -42,6 +42,10 @@ import { projects } from '../data/projects';
         ))
       }
     </main>
+
+    <footer class="footer">
+      <a href="https://icp.gov.moe/20276666.html" target="_blank">萌ICP备20276666号</a>
+    </footer>
   </div>
 </Layout>
 
@@ -98,6 +102,7 @@ import { projects } from '../data/projects';
     grid-auto-rows: minmax(180px, 220px);
     align-content: start;
     gap: 1rem;
+    padding-bottom: clamp(2rem, 4vw, 3rem);
   }
 
   .card {
@@ -191,6 +196,29 @@ import { projects } from '../data/projects';
 
   .year {
     color: var(--text-subtle);
+  }
+
+  .footer {
+    margin-top: auto;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    color: var(--text-subtle);
+  }
+
+  .footer a {
+    transition: color 180ms ease;
+  }
+
+  .footer a:hover,
+  .footer a:focus-visible {
+    color: var(--text-muted);
+    outline: none;
   }
 
   @media (max-width: 640px) {
